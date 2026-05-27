@@ -161,48 +161,6 @@ Analytics are stored at the **event level**, not pre-aggregated. This means any 
 
 ---
 
-## Deployment
-
-| Service  | Platform       |
-|----------|----------------|
-| Frontend | Vercel         |
-| Backend  | Render         |
-| Database | MongoDB Atlas  |
-
-### Deploy Backend on Render
-1. New Web Service → connect GitHub repo
-2. Root directory: `backend`
-3. Build command: `pip install -r requirements.txt`
-4. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variable: `MONGO_URL`
-
-### Deploy Frontend on Vercel
-1. New Project → import GitHub repo
-2. Root directory: `frontend`
-3. Framework preset: Vite
-4. Add environment variable: `VITE_API_URL` = your Render backend URL
-
-### After deploying — allow all IPs in Atlas
-MongoDB Atlas → Network Access → Add IP Address → `0.0.0.0/0`
-
----
-
-## Design Decisions
-
-- **Event-level analytics** — every question shown and answered is logged as a separate document, enabling flexible future queries
-- **Session tracking** — separates started vs completed sessions for accurate drop-off analysis
-- **Response duration computed server-side** — more reliable than trusting client timestamps
-- **UUID-based IDs** — portable across systems, not tied to MongoDB ObjectId
-- **No authentication** — user ID generated once and persisted in localStorage
-
----
-
-## Screenshots
-
-> Add screenshots here after deployment
-
----
-
 ## Author
 
 Built as part of the SkillBytes Developer Hiring Assessment.
