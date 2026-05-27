@@ -2,10 +2,6 @@
 
 A WhatsApp-style quiz application built with React, FastAPI and MongoDB Atlas.
 
-## Live Demo
-
-🔗 [Frontend](#) · [API Docs](#)
-
 ---
 
 ## Features
